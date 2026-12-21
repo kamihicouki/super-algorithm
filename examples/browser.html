@@ -1,0 +1,15 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Super Algorithm</title>
+<pre id="result">計算中</pre>
+<script type="module">
+import { costTable, solve } from '../index.js'
+const costs = costTable(10, (a,b,c,d) => Math.abs(a+b-c-d))
+document.querySelector('#result').textContent =
+  JSON.stringify(solve({ players: 10, courts: 2, costs }))
+</script>
+<pre id="round"></pre>
+<script type="module">
+import { example } from './round.js'
+document.querySelector('#round').textContent = JSON.stringify(await example())
+</script>

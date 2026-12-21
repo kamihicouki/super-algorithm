@@ -1,0 +1,34 @@
+{
+  "name": "@kamihicouki/super-algorithm",
+  "version": "0.1.0-rc.4",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "types": "./index.d.ts",
+  "files": [
+    "parser.js", "engine.js", "adapter.js",
+    "index.js",
+    "index.d.ts"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "test:types": "tsc --strict --noEmit --module nodenext test/types.ts",
+    "test:browser": "node test/browser.cjs",
+    "test:pack": "node test/package.js"
+  },
+  "description": "Single-round doubles scheduling with additive integer costs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kamihicouki/super-algorithm.git"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1",
+    "typescript": "5.9.3"
+  }
+}
