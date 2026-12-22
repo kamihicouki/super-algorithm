@@ -1,0 +1,82 @@
+{
+  "node": "v24.24.0",
+  "platform": "linux",
+  "arch": "x64",
+  "results": [
+    {
+      "size": 8,
+      "courts": 2,
+      "count": 8,
+      "infeasible": 39,
+      "limited": 0,
+      "dense": [
+        0.3047,
+        0.8645
+      ],
+      "sparse": [
+        0.007,
+        0.0504
+      ]
+    },
+    {
+      "size": 12,
+      "courts": 2,
+      "count": 50,
+      "infeasible": 0,
+      "limited": 0,
+      "dense": [
+        1.2424,
+        2.3748
+      ],
+      "sparse": [
+        0.0163,
+        0.1335
+      ]
+    },
+    {
+      "size": 12,
+      "courts": 3,
+      "count": 12,
+      "infeasible": 56,
+      "limited": 0,
+      "dense": [
+        1.5984,
+        2.5426
+      ],
+      "sparse": [
+        0.009,
+        0.0213
+      ]
+    },
+    {
+      "size": 21,
+      "courts": 3,
+      "count": 50,
+      "infeasible": 0,
+      "limited": 0,
+      "dense": [
+        19.7405,
+        29.66
+      ],
+      "sparse": [
+        0.0309,
+        0.0734
+      ]
+    },
+    {
+      "size": 24,
+      "courts": 3,
+      "count": 50,
+      "infeasible": 0,
+      "limited": 0,
+      "dense": [
+        31.0908,
+        40.7108
+      ],
+      "sparse": [
+        0.0303,
+        0.0752
+      ]
+    }
+  ]
+}
