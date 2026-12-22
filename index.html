@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Super Algorithm — ダブルスの組み合わせを試す</title>
+<meta name="description" content="出場回数とペア履歴からダブルスを自動編成。ブラウザで試せるオープンソースの組み合わせ最適化SDK。">
+<link rel="stylesheet" href="./site/style.css">
+<header><a class="brand" href="./"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(42 20 20)" fill="currentColor"><path d="M7 6Q10 1 14 5L17 25H14ZM15 5Q20 0 25 5L22 25H18ZM26 5Q30 1 33 6L26 25H23ZM14 27H26V30A6 6 0 0 1 14 30Z"/></g></svg>Super Algorithm</a>
+<nav><a href="#story">開発背景</a><a href="#research">研究結果</a><a class="git" href="https://github.com/kamihicouki/super-algorithm">GitHub ↗</a></nav></header>
+<main>
+<section id="demo">
+<div class="intro"><small>OPEN SOURCE &nbsp; / &nbsp; DOUBLES SDK</small>
+<h1>次は、誰と<br>組んでみる？</h1>
+<p>出番の偏りを抑えながら、いろんな人とペアに。<br>ダブルスの組み合わせを、全コートまとめて考えるオープンソースのライブラリです。</p>
+<div class="settings">
+<label>参加人数<select id="players"></select></label>
+<label>コート数<select id="courts"></select></label>
+<label>優先すること<select id="mode"><option value="turn">出場回数をそろえる</option><option value="pair">新しいペアを増やす</option></select></label>
+</div>
+<button id="next">次のラウンドへ <span>→</span></button><button id="reset">最初に戻す</button>
+<p class="note">架空の選手で体験できます。条件を変えると履歴がリセットされます。</p>
+</div>
+<div class="board" aria-live="polite">
+<div class="top"><b id="round">ROUND 01</b><span id="status">SDK 読み込み中</span></div>
+<div id="games"></div>
+<div id="bench"></div>
+<div class="stats"><div>出場回数の差<strong id="gap">—</strong></div><div>初めてのペア<strong id="fresh">—</strong></div><div>計算時間<strong id="time">—</strong></div></div>
+<details><summary>選手別の出場回数を見る</summary><div id="counts"></div></details>
+</div>
+</section>
+<section id="story"><div><small>01 &nbsp; / &nbsp; ORIGIN</small><h2>最後のコートまで、<br>いい組み合わせを。</h2></div>
+<div><p>練習会で1面ずつ順番に試合を決めると、最後に残った4人が、さっきと同じ顔ぶれになることがあります。最初のコートで別のペアを選んでいたら、どうなったでしょう。</p>
+<p>Super Algorithm は、そんな運営の悩みから生まれました。各試合に点数をつけ、選手が重ならないように、全コートの合計点が一番小さくなる組み合わせを探します。</p>
+<details><summary>デモの採点式と最適性の範囲</summary><p>各試合の点数は「4人の過去の出場回数の合計 × A ＋ 2組の過去のペア回数の合計 × B」。出場優先は A=10、B=1、ペア優先は A=1、B=10 です。出場回数の差は今回を含む最大値と最小値の差です。</p><p>公開SDKの costTable と solve を使用します。探索は最大20万チェック。最適と表示される場合も、対象は今回の1ラウンドとこの採点式に限ります。実力差や対戦履歴はデモに含めていません。</p></details></div></section>
+<section id="research"><div><small>02 &nbsp; / &nbsp; RESEARCH &nbsp; 2026.12.22</small><h2>候補を絞った後、<br>何を計算するか。</h2>
+<p>各面で許可された候補だけを直接調べる実験です。4人が同じなら、別の面で使える選手も同じ。そこで、その4人の中で最も順位の高いペア分けを残します。</p>
+<a href="https://github.com/kamihicouki/super-algorithm/tree/main/research">実験コードと再現手順 ↗</a></div>
+<div><h3>1ラウンドの選定時間 <em>中央値・ms</em></h3>
+<table><thead><tr><th>人数 / 面</th><th>候補 / 面</th><th>全試合表</th><th>候補のみ</th></tr></thead><tbody id="results"></tbody></table>
+<p class="note">合成データ各100件、計500件で全探索の可否・最小値と一致。Linux x64、Node.js 24で計測。候補の生成時間は除外。上の体験版は公開SDKを使い、こちらの高速化は研究段階です。</p>
+<a href="https://doubles-algorithm-lab.slts.chatgpt.site/#log">研究日誌を読む ↗</a></div></section>
+<section id="developer"><div><small>03 &nbsp; / &nbsp; DEVELOPERS</small><h2>あなたのアプリにも。</h2></div><div><p>ブラウザと Node.js で動く、実行時依存のない JavaScript SDK。採点関数はアプリ側で定義できます。</p>
+<pre>npm install github:kamihicouki/super-algorithm#main</pre>
+<a href="https://github.com/kamihicouki/super-algorithm#readme">導入ガイドとAPIを見る ↗</a></div></section>
+</main>
+<footer>Super Algorithm <a href="https://github.com/kamihicouki/super-algorithm/blob/main/LICENSE">GPL-3.0-only ↗</a></footer>
+<script type="module" src="./site/demo.js"></script>
+</html>

@@ -113,3 +113,15 @@ function choose(useLibrary: boolean, builtIn: Engine): Engine {
 ブラウザ向けの TypeScript でもバンドラー経由なら同じ import を使用できる。
 ブラウザに直接読み込ませる場合は examples/browser.html のように index.js を指定する。
 実機速度、他ブラウザ、バンドラーごとの互換性、21人以上の全列挙比較は未検証。
+
+## 公開デモと更新
+
+[ブラウザでダブルス編成を試す](https://kamihicouki.github.io/super-algorithm/) · [候補の圧縮実験](./research/README.md)
+
+GitHub Pages の公開元は main のルートです。.nojekyll を維持し、index.html と site/ を静的配信します。デモは同じコミットの index.js を読み込み、比較表は research/results.json を参照します。研究の日付・条件・件数を変更するときは index.html と research/README.md も一緒に更新してください。公開リポジトリには合成データだけを使用し、認証情報や実データは含めません。
+
+1. 変更前後を比較する場合は node research/compare.js で再測定し、結果をレビューします。
+2. npm ci 後、npm test と npm run test:pack を実行します。Playwright Chromium を用意し、node site/check.cjs でデモを確認します。既存の Chromium は環境変数 CHROMIUM にパスを指定できます。
+3. main にマージまたは push すると Pages が自動配信します。テストは自動配信の必須条件に設定していないため、マージ前に確認してください。Actions の pages build and deployment と公開URLで反映を確認します。戻すときは対象コミットを revert して main に反映します。
+
+SDW 等の固定コミット参照はサイトの公開では更新されません。
