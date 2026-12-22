@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>複数の人気選手を、まとめて追跡する｜Super Algorithm 第04報</title>
+<meta name="description" content="A・B・Cのうち2人が必要な試合は、同時に1面しか成立しません。こうした競合を、少人数の集合で表します。">
+<link rel="stylesheet" href="../site/style.css"><link rel="stylesheet" href="../site/papers.css">
+<body class="paper"><header><a class="brand" href="../">Super Algorithm</a><nav><a href="../#research">研究一覧へ ↑</a></nav></header>
+<main><article><small>RESEARCH　/　#04　·　2026-12-22　·　部分集合の動的計画法</small>
+<h1>複数の人気選手を、まとめて追跡する</h1><p class="abstract">A・B・Cのうち2人が必要な試合は、同時に1面しか成立しません。こうした競合を、少人数の集合で表します。</p>
+<p class="note">Super Algorithm 研究ノート　｜　朝の報告を再構成　｜　査読前</p>
+<nav><a href="#idea">概要</a><a href="#theory">数式・証明</a><a href="#test">実験と再現</a><a href="#sdk">実装と限界</a></nav>
+<h2 id="idea">背景と問い</h2><p>安い試合が少数の選手の組み合わせに集中するとき、1人ずつの補正では見落とす競合を、探索前に評価できるでしょうか。</p>
+<h2>手法</h2><p>注目する選手の集合 H を選び、各試合が使う H 内の選手集合 S ごとに最安費用 b(S) を保存。H の外の選手については、いったん重複を許して残りの最小費用を計算します。</p>
+<h2 id="theory">数理モデルと根拠</h2><p class="formula">D₀(A) = 0　　Dᵣ(A) = min_{S ⊆ A} [ b(S) + Dᵣ₋₁(A ∖ S) ]</p><p>A はまだ使える追跡選手、r は残り面数。該当なしの費用は無限大とします。すべての実行可能な案は緩和後も可能なので、D は最小費用の下界です。実行可能な案が下界に届けば最適性が確定します。同条件の各面を想定し、空集合も許します。</p>
+
+<h2 id="test">実験と結果</h2><p>朝の記録では8〜12人の72入力 × 5方式で360件一致。21人3面の合成試験では、探索上限内に終わらない割合が補正なし66.7%から自動5人追跡11.1%へ低下。今回の再集計や実機測定は行っていません。</p>
+<h2>再現手順と資料</h2><p>当日の研究記録から復元。原実験の公開コードと乱数条件は未確認のため、数値は再現待ちです。</p>
+
+<h2 id="sdk">現在の実装との対応</h2><p>研究用の評価手法です。公開SDKと体験版ではこの部分集合計算を使用していません。</p>
+<h2>限界と次の問い</h2><p>追跡外の競合は残ります。追跡人数 h に対し状態数は各段で最大 2ʰ、全遷移の単純走査は O(3ʰ)。追跡人数の選び方を再検証する必要があります。</p>
+<a href="../#demo">公開SDKで体験する →</a></article>
+<nav class="pager"><a href="./03.html">← 前報 #03</a><a href="../#research">研究一覧</a><a href="./05.html">次報 → #05</a></nav></main>
+<footer>Super Algorithm <a href="https://github.com/kamihicouki/super-algorithm">GitHub ↗</a></footer></body></html>

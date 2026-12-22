@@ -61,10 +61,3 @@ players.onchange = setCourts
 courts.onchange = mode.onchange = byId('reset').onclick = reset
 byId('next').onclick = advance
 setCourts()
-fetch('./research/results.json').then(response=>response.json()).then(({results})=>{
-  for(const row of results){
-    const tr = byId('results').insertRow()
-    for(const value of [row.size+'人 / '+row.courts+'面',row.count,row.dense[0],row.sparse[0]])
-      tr.insertCell().textContent = value
-  }
-}).catch(()=>{byId('results').insertRow().insertCell().textContent='計測表を取得できませんでした'})

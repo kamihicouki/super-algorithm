@@ -15,8 +15,8 @@ async function run(){
     return route.fulfill({path:path.join(__dirname,'..',file)})
   })
   await page.goto('http://localhost/super-algorithm/')
-  await page.waitForSelector('#results tr',{timeout:4000})
-  assert.equal(await page.locator('#results tr').count(),5)
+  await page.waitForSelector('#games .court',{timeout:4000})
+  assert.ok(await page.locator('.record').count()>=6)
   if(process.env.SHOT)await page.screenshot({path:'/tmp/sa'+width+'.png'})
   for(const n of [12,21,4,8,16]){
     await page.selectOption('#players',String(n))
@@ -32,6 +32,26 @@ async function run(){
     assert.equal(await page.textContent('#round'),'ROUND 05')
     await page.click('#reset')
     assert.equal(await page.textContent('#round'),'ROUND 01')
+  }
+  await page.goto('http://localhost/super-algorithm/#research')
+  if(process.env.SHOT) await page.screenshot({path:'/tmp/list'+width+'.png'})
+  const links = await page.locator('.record').evaluateAll(nodes=>nodes.map(node=>node.href))
+  for(const url of links){
+    await page.goto(url)
+    assert.ok(await page.locator('.formula').textContent())
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,url)
+    if(url.endsWith('/06.html')){
+      await page.locator('#penalty').press('Home')
+      assert.match(await page.textContent('#verdict'),/AB・CD/)
+      await page.locator('#penalty').press('ArrowRight')
+      await page.locator('#penalty').press('ArrowRight')
+      assert.match(await page.textContent('#verdict'),/同点/)
+      await page.locator('#penalty').press('End')
+      assert.match(await page.textContent('#verdict'),/AC・BD/)
+      if(process.env.SHOT) await page.screenshot({path:'/tmp/paper'+width+'.png'})
+    }
+    await page.click('header nav a')
+    await page.waitForSelector('#research')
   }
   assert.deepEqual(errors,[])
   console.log(width,'passed')

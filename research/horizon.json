@@ -1,0 +1,36 @@
+{
+  "seed": 20261222,
+  "trialsPerSetting": 100,
+  "results": [
+    {
+      "lambda": 0,
+      "failures": 0,
+      "worst": 0,
+      "meanFirstRounds": 40.29
+    },
+    {
+      "lambda": 1,
+      "failures": 0,
+      "worst": 0,
+      "meanFirstRounds": 63.66
+    },
+    {
+      "lambda": 3,
+      "failures": 0,
+      "worst": 0,
+      "meanFirstRounds": 128.39
+    },
+    {
+      "lambda": 5,
+      "failures": 1,
+      "worst": 1,
+      "meanFirstRounds": 201.46
+    },
+    {
+      "lambda": 10,
+      "failures": 0,
+      "worst": 0,
+      "meanFirstRounds": 315
+    }
+  ]
+}

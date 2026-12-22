@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1面に50候補なら、全試合の表は必要か｜Super Algorithm 第05報</title>
+<meta name="description" content="21人から作れる17,955通りの枠を埋める代わりに、許可された50件だけを読みます。候補選定にかかった時間の中央値は19.74 msから0.031 msになりました。">
+<link rel="stylesheet" href="../site/style.css"><link rel="stylesheet" href="../site/papers.css">
+<body class="paper"><header><a class="brand" href="../">Super Algorithm</a><nav><a href="../#research">研究一覧へ ↑</a></nav></header>
+<main><article><small>RESEARCH　/　#05　·　2026-12-22　·　候補の圧縮</small>
+<h1>1面に50候補なら、全試合の表は必要か</h1><p class="abstract">21人から作れる17,955通りの枠を埋める代わりに、許可された50件だけを読みます。候補選定にかかった時間の中央値は19.74 msから0.031 msになりました。</p>
+<p class="note">Super Algorithm 研究ノート　｜　コード・測定値公開　｜　査読前</p>
+<nav><a href="#idea">概要</a><a href="#theory">数式・証明</a><a href="#test">実験と再現</a><a href="#sdk">実装と限界</a></nav>
+<h2 id="idea">背景と問い</h2><p>アプリがすでに面ごとの候補を順位付きで渡せるとき、全試合分の費用表を作り直す時間を省けるでしょうか。</p>
+<h2>手法</h2><p>1人を1ビットで表し、同じ面で同じ4人を使う候補は最上位のみ保存します。圧縮前の順位は維持します。使用済みの選手を含む候補を飛ばし、順位の合計を最小にします。</p>
+<h2 id="theory">数理モデルと根拠</h2><p class="formula">Vⱼ(U) = min { rankⱼ(g) ｜ players(g) = U }</p><p>面 j で同じ4人 U を使う限り、他の面で使える選手は不変です。そのため各試合を最上位に置き換えても実行可能性は変わらず、合計順位は増えません。最悪の場合、探索量は各面の候補数の積に比例します。</p>
+
+<h2 id="test">実験と結果</h2><p>各条件100件、全500件で許可リストの全探索と一致。編成可能405件、不能95件。Linux x64、Node.js 24.24、候補生成を除外し表作成を含みます。各条件5回の予熱後に測定しました。</p><table><thead><tr><th>人数 / 面</th><th>候補 / 面</th><th>全試合表</th><th>候補のみ</th></tr></thead><tbody><tr><td>8人 / 2面</td><td>8</td><td>0.3047</td><td>0.007</td></tr><tr><td>12人 / 2面</td><td>50</td><td>1.2424</td><td>0.0163</td></tr><tr><td>12人 / 3面</td><td>12</td><td>1.5984</td><td>0.009</td></tr><tr><td>21人 / 3面</td><td>50</td><td>19.7405</td><td>0.0309</td></tr><tr><td>24人 / 3面</td><td>50</td><td>31.0908</td><td>0.0303</td></tr></tbody></table>
+<h2>再現手順と資料</h2><p>node research/compare.js　固定シード 20261222。各行は人数・面数別の中央値（ms）。</p>
+<a href="https://github.com/kamihicouki/super-algorithm/tree/main/research">原資料・コードを確認する ↗</a>
+<h2 id="sdk">現在の実装との対応</h2><p>SDK rc.5 の solveRound を使った表方式と、研究用 selectRound を比較しました。SDWやスマートフォン全体の高速化率を示す値ではありません。</p>
+<h2>限界と次の問い</h2><p>1ラウンド、順位和、他面との相互作用が選手重複だけの場合に限ります。ペア履歴が次の費用を変えるときの反例を第6報で扱います。</p>
+<a href="../#demo">公開SDKで体験する →</a></article>
+<nav class="pager"><a href="./04.html">← 前報 #04</a><a href="../#research">研究一覧</a><a href="./06.html">次報 → #06</a></nav></main>
+<footer>Super Algorithm <a href="https://github.com/kamihicouki/super-algorithm">GitHub ↗</a></footer></body></html>

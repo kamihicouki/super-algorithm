@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1試合が終わると、何が変わるのか｜Super Algorithm 第01報</title>
+<meta name="description" content="試合を終えた4人に注目すると、次の編成への影響は最大103種類。12人・2面では86種類にまとまります。">
+<link rel="stylesheet" href="../site/style.css"><link rel="stylesheet" href="../site/papers.css">
+<body class="paper"><header><a class="brand" href="../">Super Algorithm</a><nav><a href="../#research">研究一覧へ ↑</a></nav></header>
+<main><article><small>RESEARCH　/　#01　·　2026-12-21　·　状態の分類</small>
+<h1>1試合が終わると、何が変わるのか</h1><p class="abstract">試合を終えた4人に注目すると、次の編成への影響は最大103種類。12人・2面では86種類にまとまります。</p>
+<p class="note">Super Algorithm 研究ノート　｜　既報の整理　｜　査読前</p>
+<nav><a href="#idea">概要</a><a href="#theory">数式・証明</a><a href="#test">実験と再現</a><a href="#sdk">実装と限界</a></nav>
+<h2 id="idea">背景と問い</h2><p>全候補を毎回採点し直す代わりに、試合後に同じだけ点数が変わる候補をまとめられるか。対象は終了した試合の4人の出場と、6通りの二者関係だけが更新される場合です。</p>
+<h2>手法</h2><p>候補の中で4人の誰が出場するかを記録し、各2人の関係を「ペア・対戦・別コートまたは待機」に分類します。各分類で最安の候補とそのIDを保存します。</p>
+<h2 id="theory">数理モデルと根拠</h2><p class="formula">minₓ [ F(x) + δ(σ(x)) ] = minₛ [ V(s) + δ(s) ]</p><p>σ は分類、F は更新前の費用、V(s) は分類 s 内の最小費用です。同じ分類では加算量 δ が一定なので、群内の順位は変わりません。4人の同居の仕方を、同居なし・2人のみ・2人ずつ・3人・4人に分けると、出場情報込みで 16 + 48 + 12 + 24 + 3 = 103。2面では3面以上必要な17通りを除きます。</p>
+
+<h2 id="test">実験と結果</h2><p>旧研究室の報告では10人2面で81群、12人2面で86群、12人3面で39群。各条件400回の照合で最適値が一致。今回は原報の数値を転載しており、再実行していません。</p>
+<h2>再現手順と資料</h2><p>原報の再現実験欄にある verify.py.txt を参照。</p>
+<a href="https://doubles-algorithm-lab.slts.chatgpt.site/#r1">原資料・コードを確認する ↗</a>
+<h2 id="sdk">現在の実装との対応</h2><p>公開SDKの signature は出場とペア・対戦を符号化します。代表候補の永続保存や失効管理は呼び出し側の課題です。</p>
+<h2>限界と次の問い</h2><p>参加者の出入りや対象外の選手への加点で群内順位が変わる場合、代表の再利用は保証できません。次は複数の更新を同時に分類します。</p>
+<a href="../#demo">公開SDKで体験する →</a></article>
+<nav class="pager"><a href="../#research">研究一覧</a><a href="./02.html">次報 → #02</a></nav></main>
+<footer>Super Algorithm <a href="https://github.com/kamihicouki/super-algorithm">GitHub ↗</a></footer></body></html>
