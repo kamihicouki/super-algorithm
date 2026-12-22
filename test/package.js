@@ -9,7 +9,7 @@ const npm = (cwd, ...args) => execFileSync(process.execPath,
   [process.env.npm_execpath, ...args, '--ignore-scripts', '--offline'], {cwd, encoding:'utf8'})
 try {
   const [pack] = JSON.parse(npm('.', 'pack', '--json', '--pack-destination', dir))
-  const files = ['README.md','adapter.js','engine.js','index.d.ts','index.js','package.json','parser.js']
+  const files = ['LICENSE','README.md','adapter.js','engine.js','index.d.ts','index.js','package.json','parser.js']
   assert.deepEqual(pack.files.map(f => f.path).sort(), files)
   npm(dir, 'install', '--prefix', dir, '--no-audit', '--no-fund', join(dir,pack.filename))
   const root = join(dir,'node_modules',pack.name)
@@ -17,7 +17,7 @@ try {
     assert.deepEqual(readFileSync(join(root,file)),readFileSync(file))
   const manifest = JSON.parse(readFileSync(join(root,'package.json')))
   assert.equal(manifest.private,true)
-  assert.equal(manifest.license,'UNLICENSED')
+  assert.equal(manifest.license,'GPL-3.0-only')
   for (const key of ['dependencies','optionalDependencies','peerDependencies','bundledDependencies'])
     assert.equal(manifest[key],undefined)
   copyFileSync('examples/node.js', join(dir,'example.mjs'))

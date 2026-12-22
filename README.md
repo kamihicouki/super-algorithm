@@ -1,11 +1,13 @@
-# Super Algorithm 0.1.0-rc.4
+# Super Algorithm 0.1.0-rc.5
 
-ダブルスの次の1ラウンドを、指定した合計費用が最小になるように編成するESMライブラリ。実行時依存なし。リリース候補。ライセンス未設定（UNLICENSED）。再配布の許諾は付与していない。
+ダブルスの次の1ラウンドを、指定した合計費用が最小になるように編成するESMライブラリ。実行時依存なし。リリース候補。[GNU GPL v3.0 only](./LICENSE) の下で利用・改変・再配布できます。無保証です。
 
-## ローカル導入
+## 導入
+
+GitHub からは `npm install github:kamihicouki/super-algorithm#main` でインストールできます。再現性が必要な場合は main をコミット SHA に置き換えてください。npm レジストリへの公開は無効にしています。
 
 Node 22以降を推奨。ソース直下で `node examples/node.js` を実行できる。
-別プロジェクトでは `npm install /path/to/kamihicouki-super-algorithm-0.1.0-rc.4.tgz` の後、.mjs から使う。
+別プロジェクトでは `npm install /path/to/kamihicouki-super-algorithm-0.1.0-rc.5.tgz` の後、.mjs から使う。
 
 ```js
 import { costTable, solve } from '@kamihicouki/super-algorithm'
