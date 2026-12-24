@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同じ計算をWASMに移す価値はあるか｜Super Algorithm 第12報</title>
+<meta name="description" content="計算部分だけならWASMがやや高速でした。候補表の準備を含めると、差は1件あたり数マイクロ秒以内に収まります。">
+<link rel="stylesheet" href="../site/style.css"><link rel="stylesheet" href="../site/papers.css">
+<body class="paper"><header><a class="brand" href="../">Super Algorithm</a><nav><a href="../#research">研究一覧へ ↑</a></nav></header>
+<main><article><small>RESEARCH　/　#12　·　2026-12-25　·　04 / 05　実行環境</small>
+<h1>同じ計算をWASMに移す価値はあるか</h1><p class="abstract">計算部分だけならWASMがやや高速でした。候補表の準備を含めると、差は1件あたり数マイクロ秒以内に収まります。</p>
+<p class="note">Super Algorithm 研究ノート　｜　合成実験・コード公開　｜　査読前</p>
+<nav><a href="#idea">概要</a><a href="#theory">数式・証明</a><a href="#test">実験と再現</a><a href="#sdk">実装と限界</a></nav>
+<h2 id="idea">背景と問い</h2><p>端末への導入コストに見合う改善かを、同じ入力と同じ計算手順で調べます。</p>
+<h2>手法</h2><p>JavaScriptとWebAssemblyで同じ整数配列と共通部分の探索を使います。WASMには入力コピーを含めます。各8バッチ予熱し、順序を循環して各40バッチ、1バッチ240件。初回の後、境界テストを加えて別プロセスで3回反復しました。</p>
+<h2 id="theory">数理モデルと根拠</h2><p class="formula">T = T表生成 + T転送 + T選定</p><p>符号なしの下位32ビットを先に調べ、空なら上位の位置に32を足します。両方空なら解なしです。費用の合計は−300〜300に収まり、符号付き32ビットで表現できます。</p>
+
+<h2 id="test">実験と結果</h2><p>追加3回の中央値の範囲は計算部分でJS 7.642〜7.953、WASM 7.214〜7.441 µs/件。準備込みでJS 12.897〜13.675、WASM 12.211〜12.514 µs/件。各方式とも240件一致。バッチ平均の分布であり、個別要求の遅延ではありません。</p><table><thead><tr><th>中央値 µs/件</th><th>1回目</th><th>2回目</th><th>3回目</th></tr></thead><tbody><tr><td>JS 逐次</td><td>17.627</td><td>17.696</td><td>17.377</td></tr><tr><td>JS 集合</td><td>7.734</td><td>7.953</td><td>7.642</td></tr><tr><td>WASM 集合</td><td>7.441</td><td>7.326</td><td>7.214</td></tr><tr><td>準備込み JS</td><td>13.675</td><td>13.098</td><td>12.897</td></tr><tr><td>準備込み WASM</td><td>12.211</td><td>12.514</td><td>12.217</td></tr></tbody></table>
+<h2>再現手順と資料</h2><p>research/dec25/README.md と run1.json〜run3.json。WABT 1.0.39 を使用。</p>
+<a href="https://github.com/kamihicouki/super-algorithm/tree/main/research/dec25">原資料・コードを確認する ↗</a>
+<h2 id="sdk">現在の実装との対応</h2><p>Linux x64、Node.js 24.24。JSの入力配列は2,000バイト、WASMの線形メモリは1ページ65,536バイト。エンジン全体の使用量は未計測。公開SDKにWASM依存は追加していません。</p>
+<h2>限界と次の問い</h2><p>この規模ではまずJSの集合方式を実機で検証します。WASMの起動、端末の発熱、実アプリの描画はこの比較に含みません。</p>
+<a href="../#demo">公開SDKで体験する →</a></article>
+<nav class="pager"><a href="./11.html">← 前報 #11</a><a href="../#research">研究一覧</a><a href="./13.html">次報 → #13</a></nav></main>
+<footer>Super Algorithm <a href="https://github.com/kamihicouki/super-algorithm">GitHub ↗</a></footer></body></html>

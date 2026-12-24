@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>上位候補の外に、もっと良い試合はあるか｜Super Algorithm 第08報</title>
+<meta name="description" content="11人への集中は人数を数えるだけで検出できました。候補の打ち切りにも、捨てた試合が逆転できないかを確認する方法があります。">
+<link rel="stylesheet" href="../site/style.css"><link rel="stylesheet" href="../site/papers.css">
+<body class="paper"><header><a class="brand" href="../">Super Algorithm</a><nav><a href="../#research">研究一覧へ ↑</a></nav></header>
+<main><article><small>RESEARCH　/　#08　·　2026-12-24　·　人数と候補上限</small>
+<h1>上位候補の外に、もっと良い試合はあるか</h1><p class="abstract">11人への集中は人数を数えるだけで検出できました。候補の打ち切りにも、捨てた試合が逆転できないかを確認する方法があります。</p>
+<p class="note">Super Algorithm 研究ノート　｜　過去の記録から復元　｜　査読前</p>
+<nav><a href="#idea">概要</a><a href="#theory">数式・証明</a><a href="#test">実験と再現</a><a href="#sdk">実装と限界</a></nav>
+<h2 id="idea">背景と問い</h2><p>候補が多いと上位だけに絞りたくなりますが、安い試合の選手が重なれば下位の試合が必要です。</p>
+<h2>手法</h2><p>面 j の全候補最安値を mⱼ、省略分の最安値を tⱼ とします。別に、注目集合内の選手を使う人数がその集合の大きさを超えないよう制限します。</p>
+<h2 id="theory">数理モデルと根拠</h2><p class="formula">L = minⱼ (tⱼ + Σᵢ≠ⱼ mᵢ)</p><p>省略分を含む編成には必ずその面が一つあります。ほかの面の選手重複を無視しても費用は L 以上。保持分を厳密に解いた費用が L 以下なら全体最適です。省略分のない面は tⱼ を無限大とします。</p>
+
+<h2 id="test">実験と結果</h2><p>12月24日の報告値は合成122件中、固定上限で25件不一致。省略下界が証明を与えた478回は全探索と一致。11人集中では人数制約で下界が−300から−200に改善しました。</p>
+<h2>再現手順と資料</h2><p>当日の報告値。原実験全件の追試は未実施。次報では集中と競合の構造に絞って再現します。</p>
+
+<h2 id="sdk">現在の実装との対応</h2><p>許可候補の完全な順位や省略側の下界が必要です。SDKに自動採用していません。</p>
+<h2>限界と次の問い</h2><p>人数が同じでも、どの人を使うかで結果は変わります。</p>
+<a href="../#demo">公開SDKで体験する →</a></article>
+<nav class="pager"><a href="./07.html">← 前報 #07</a><a href="../#research">研究一覧</a><a href="./09.html">次報 → #09</a></nav></main>
+<footer>Super Algorithm <a href="https://github.com/kamihicouki/super-algorithm">GitHub ↗</a></footer></body></html>

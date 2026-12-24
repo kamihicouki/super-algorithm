@@ -34,11 +34,32 @@
 <p>Super Algorithm は、そんな運営の悩みから生まれました。各試合に点数をつけ、選手が重ならないように、全コートの合計点が一番小さくなる組み合わせを探します。</p>
 <details><summary>デモの採点式と最適性の範囲</summary><p>各試合の点数は「4人の過去の出場回数の合計 × A ＋ 2組の過去のペア回数の合計 × B」。出場優先は A=10、B=1、ペア優先は A=1、B=10 です。出場回数の差は今回を含む最大値と最小値の差です。</p><p>公開SDKの costTable と solve を使用します。探索は最大20万チェック。最適と表示される場合も、対象は今回の1ラウンドとこの採点式に限ります。実力差や対戦履歴はデモに含めていません。</p></details></div></section>
 <!-- records -->
-<section id="research"><small>02　/　RESEARCH　・　6 REPORTS</small>
+<section id="research"><small>02　/　RESEARCH　・　13 REPORTS</small>
 <h2>研究ノート</h2><p>組み合わせの仕組みを、身近な例から数式・証明・実験まで。各報に実装状況と残る課題を記しました。</p>
-<a class="record" href="./papers/06.html"><div class="feature">
-<div><small>最新　#06　2026-12-22　/　2ラウンドの最適化</small><h3>次の試合を考えると、今の2番手が逆転する</h3></div>
-<div><p>同じ4人の最安案だけを残すと、次の再ペアを防げません。再ペア1組の罰点が3点なら、今は6点差までの案も残せば、2ラウンドの最適値を守れます。</p><span class="go">研究ノートを読む →</span></div></div></a><div id="archive"><a class="record" href="./papers/05.html"><div class="entry">
+<a class="record" href="./papers/13.html"><div class="feature">
+<div><small>最新　#13　2026-12-25　/　05 / 05　世代管理</small><h3>メンバーが変わったら、古い答えをどう扱うか</h3></div>
+<div><p>計算中に参加者が変わると、直前の正解が使えなくなります。入力に通し番号を付け、240件の応答から最新の24件だけを採用しました。</p><span class="go">研究ノートを読む →</span></div></div></a><div id="archive"><a class="record" href="./papers/12.html"><div class="entry">
+<div><small>#12　2026-12-25　/　04 / 05　実行環境</small><h3>同じ計算をWASMに移す価値はあるか ↗</h3></div>
+<div><p>計算部分だけならWASMがやや高速でした。候補表の準備を含めると、差は1件あたり数マイクロ秒以内に収まります。</p></div></div></a>
+<a class="record" href="./papers/11.html"><div class="entry">
+<div><small>#11　2026-12-25　/　03 / 05　ビット集合</small><h3>3面目の50試合を、2つの整数で探す ↗</h3></div>
+<div><p>最初の2面を決めると、残りの面で使える試合が決まります。選べる候補を50個のビットで表し、共通する最初の1件を選びます。</p></div></div></a>
+<a class="record" href="./papers/10.html"><div class="entry">
+<div><small>#10　2026-12-25　/　02 / 05　分割</small><h3>重複した人だけを区別すれば、いつ正解に届くか ↗</h3></div>
+<div><p>最初は人数だけを数えます。同じ人が2面に現れるたびに、その人の枠を独立させて解き直すと、今回の240件は最長12回の分割で決着しました。</p></div></div></a>
+<a class="record" href="./papers/09.html"><div class="entry">
+<div><small>#09　2026-12-25　/　01 / 05　反例</small><h3>人数は足りても、Aさんは1人しかいない ↗</h3></div>
+<div><p>ABCのうち1人ずつなら3面に出られそうです。でも安い候補が全部Aさんを必要としたら、成立するのは1面だけです。</p></div></div></a>
+<a class="record" href="./papers/08.html"><div class="entry">
+<div><small>#08　2026-12-24　/　人数と候補上限</small><h3>上位候補の外に、もっと良い試合はあるか ↗</h3></div>
+<div><p>11人への集中は人数を数えるだけで検出できました。候補の打ち切りにも、捨てた試合が逆転できないかを確認する方法があります。</p></div></div></a>
+<a class="record" href="./papers/07.html"><div class="entry">
+<div><small>#07　2026-12-23　/　集中入力の限界</small><h3>11人だけで、3面を埋められるか ↗</h3></div>
+<div><p>3面のダブルスに必要な選手は12人。安い候補を11人に集中させると、少人数だけを追跡する方法では不足を見落とします。</p></div></div></a>
+<a class="record" href="./papers/06.html"><div class="entry">
+<div><small>#06　2026-12-22　/　2ラウンドの最適化</small><h3>次の試合を考えると、今の2番手が逆転する ↗</h3></div>
+<div><p>同じ4人の最安案だけを残すと、次の再ペアを防げません。再ペア1組の罰点が3点なら、今は6点差までの案も残せば、2ラウンドの最適値を守れます。</p></div></div></a>
+<a class="record" href="./papers/05.html"><div class="entry">
 <div><small>#05　2026-12-22　/　候補の圧縮</small><h3>1面に50候補なら、全試合の表は必要か ↗</h3></div>
 <div><p>21人から作れる17,955通りの枠を埋める代わりに、許可された50件だけを読みます。候補選定にかかった時間の中央値は19.74 msから0.031 msになりました。</p></div></div></a>
 <a class="record" href="./papers/04.html"><div class="entry">

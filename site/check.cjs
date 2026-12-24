@@ -40,6 +40,12 @@ async function run(){
     await page.goto(url)
     assert.ok(await page.locator('.formula').textContent())
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,url)
+    if(url.endsWith('/10.html')){
+      await page.click('#split')
+      assert.match(await page.textContent('#score'),/成立/)
+      await page.click('#split')
+      assert.match(await page.textContent('#score'),/重複/)
+    }
     if(url.endsWith('/06.html')){
       await page.locator('#penalty').press('Home')
       assert.match(await page.textContent('#verdict'),/AB・CD/)

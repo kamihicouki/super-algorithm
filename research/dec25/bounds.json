@@ -1,0 +1,68 @@
+[
+  {
+    "kind": "random",
+    "tight": 1,
+    "proved": 40,
+    "maxSteps": 12,
+    "impossible": 0,
+    "example": [
+      "-278",
+      "-263"
+    ]
+  },
+  {
+    "kind": "hub",
+    "tight": 0,
+    "proved": 40,
+    "maxSteps": 11,
+    "impossible": 0,
+    "example": [
+      "-300",
+      "-100"
+    ]
+  },
+  {
+    "kind": "triangle",
+    "tight": 40,
+    "proved": 40,
+    "maxSteps": 7,
+    "impossible": 0,
+    "example": [
+      "-100",
+      "-100"
+    ]
+  },
+  {
+    "kind": "cluster11",
+    "tight": 40,
+    "proved": 40,
+    "maxSteps": 8,
+    "impossible": 0,
+    "example": [
+      "-200",
+      "-200"
+    ]
+  },
+  {
+    "kind": "impossible",
+    "tight": 0,
+    "proved": 40,
+    "maxSteps": 1,
+    "impossible": 40,
+    "example": [
+      "-300",
+      "Infinity"
+    ]
+  },
+  {
+    "kind": "late",
+    "tight": 0,
+    "proved": 40,
+    "maxSteps": 7,
+    "impossible": 8,
+    "example": [
+      "-300",
+      "-100"
+    ]
+  }
+]

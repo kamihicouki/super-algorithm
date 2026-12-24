@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>重複した人だけを区別すれば、いつ正解に届くか｜Super Algorithm 第10報</title>
+<meta name="description" content="最初は人数だけを数えます。同じ人が2面に現れるたびに、その人の枠を独立させて解き直すと、今回の240件は最長12回の分割で決着しました。">
+<link rel="stylesheet" href="../site/style.css"><link rel="stylesheet" href="../site/papers.css">
+<body class="paper"><header><a class="brand" href="../">Super Algorithm</a><nav><a href="../#research">研究一覧へ ↑</a></nav></header>
+<main><article><small>RESEARCH　/　#10　·　2026-12-25　·　02 / 05　分割</small>
+<h1>重複した人だけを区別すれば、いつ正解に届くか</h1><p class="abstract">最初は人数だけを数えます。同じ人が2面に現れるたびに、その人の枠を独立させて解き直すと、今回の240件は最長12回の分割で決着しました。</p>
+<p class="note">Super Algorithm 研究ノート　｜　合成実験・コード公開　｜　査読前</p>
+<nav><a href="#idea">概要</a><a href="#theory">数式・証明</a><a href="#test">実験と再現</a><a href="#sdk">実装と限界</a></nav>
+<h2 id="idea">背景と問い</h2><p>最初から全選手の組み合わせを覚えずに、必要なときだけ区別できるでしょうか。</p>
+<h2>手法</h2><p>各面で、各グループから選ぶ人数が同じ候補の最安代表を取り、グループ別の定員を守って合計を最小にします。代表間で重複した選手を1人、独立した定員1のグループに移します。</p>
+<h2 id="theory">数理モデルと根拠</h2><p class="formula">L₀ ≤ L₁ ≤ … ≤ OPT　　分割回数 ≤ n − b₀</p><p>グループの分割は元の定員制約を強め、真の編成は消しません。代表が重複なく選べれば下界と実行可能費用が一致します。緩和が不能なら元も不能です。既に単独の人は重複できないため、1回ごとに群数が増え、初期 b₀ 群から最大 n 群で終了します。</p>
+
+<h2 id="test">実験と結果</h2><p>全探索と240/240件一致。編成可能192件、不能48件。各条件の最大分割数は通常12、A集中11、3人中2人7、11人集中8、全候補A必須1、末尾だけA不要7でした。</p><aside><h2>3面の小さな例</h2><p>各面に1人だけABCから選び、残りの3人は各面で別々に確保済みとします。Aを選ぶと100点引き、B・Cなら0点です。</p><p id="capacity">3人分の枠を誰でも使えると仮定。</p><p id="assignment">A −100　／　A −100　／　A −100</p><output id="score" aria-live="polite">下界 −300　Aが重複</output><br><button type="button" id="split" aria-pressed="false" style="margin-top:16px;background:#103d34;color:white;padding:10px 18px;border-radius:22px">Aさんを区別する</button></aside><script type="module" src="../site/split.js"></script>
+<h2>再現手順と資料</h2><p>node research/dec25/bounds.js。下界の単調性と全探索一致を毎回検査します。</p>
+<a href="https://github.com/kamihicouki/super-algorithm/tree/main/research/dec25">原資料・コードを確認する ↗</a>
+<h2 id="sdk">現在の実装との対応</h2><p>研究用の厳密手順です。候補順位の同点で代表を変えると分割回数は変わります。</p>
+<h2>限界と次の問い</h2><p>分割のたびに再計算します。回数の上限は処理時間の保証になりません。次は3面専用の直接計算を試します。</p>
+<a href="../#demo">公開SDKで体験する →</a></article>
+<nav class="pager"><a href="./09.html">← 前報 #09</a><a href="../#research">研究一覧</a><a href="./11.html">次報 → #11</a></nav></main>
+<footer>Super Algorithm <a href="https://github.com/kamihicouki/super-algorithm">GitHub ↗</a></footer></body></html>

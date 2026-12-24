@@ -16,6 +16,9 @@ for(const r of papers) {
 const table = (headers,rows) => '<table><thead><tr>'+headers.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+
   rows.map(row=>'<tr>'+row.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
 const extras = {
+ '09':table(['条件','下界と一致','編成不能','最多分割'],JSON.parse(read('research/dec25/bounds.json')).map((r,i)=>[['通常','A集中','3人中2人','11人集中','全てA必須','末尾のみA不要'][i],r.tight+' / 40',r.impossible,r.maxSteps])),
+ '10':`<aside><h2>3面の小さな例</h2><p>各面に1人だけABCから選び、残りの3人は各面で別々に確保済みとします。Aを選ぶと100点引き、B・Cなら0点です。</p><p id="capacity">3人分の枠を誰でも使えると仮定。</p><p id="assignment">A −100　／　A −100　／　A −100</p><output id="score" aria-live="polite">下界 −300　Aが重複</output><br><button type="button" id="split" aria-pressed="false" style="margin-top:16px;background:#103d34;color:white;padding:10px 18px;border-radius:22px">Aさんを区別する</button></aside><script type="module" src="../site/split.js"></script>`,
+ '12':table(['中央値 µs/件','1回目','2回目','3回目'],['JS 逐次','JS 集合','WASM 集合','準備込み JS','準備込み WASM'].map((label,i)=>[label,...[1,2,3].map(n=>JSON.parse(read('research/dec25/run'+n+'.json')).stats[i][0])])),
  '05':table(['人数 / 面','候補 / 面','全試合表','候補のみ'],JSON.parse(read('research/results.json')).results.map(r=>[r.size+'人 / '+r.courts+'面',r.count,r.dense[0],r.sparse[0]])),
  '06':table(['罰点 λ','最安のみの失敗','2λ の失敗','残した初回編成の平均'],JSON.parse(read('research/horizon.json')).results.map(r=>[r.lambda,r.failures+' / 100','0 / 100',r.meanFirstRounds+' / 315']))
 }
